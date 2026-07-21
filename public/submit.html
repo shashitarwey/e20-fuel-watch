@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#14162e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Issue — E20 Fuel Watch India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <main>
+    <h1 class="page-title">Report a Fuel Issue</h1>
+
+    <div id="msg"></div>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Required</legend>
+        <div class="field">
+          <label>Your name <span class="req">*</span></label>
+          <input type="text" name="reporter_name" required placeholder="e.g. Ramesh Verma (shown publicly with your report)">
+        </div>
+        <div class="field">
+          <label>Proof photo(s) <span class="req">*</span> — bill, pump board, fuel sample, meter reading (up to 3)</label>
+          <input type="file" name="photos" id="photos" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf">
+          <div class="hint">JPG, PNG, WEBP, HEIC or PDF. Max 3 files, 8 MB each. At least one is required.</div>
+        </div>
+        <div class="field">
+          <label>Petrol pump name <span class="req">*</span></label>
+          <input type="text" name="pump_name" required placeholder="e.g. Shri Balaji Fuel Station">
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>State <span class="req">*</span></label>
+            <select name="state" id="state" required></select>
+          </div>
+          <div class="field">
+            <label>District <span class="req">*</span></label>
+            <select name="district" id="district" required disabled>
+              <option value="">Select state first…</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pump Details (optional, but helps others find it)</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label>Oil company / brand</label>
+            <select name="company" id="company"></select>
+          </div>
+          <div class="field">
+            <label>City / town / village</label>
+            <input type="text" name="city" placeholder="e.g. Gurugram">
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Area / locality name</label>
+            <input type="text" name="area" placeholder="e.g. Sector 31, MG Road">
+          </div>
+          <div class="field">
+            <label>Landmark</label>
+            <input type="text" name="landmark" placeholder="e.g. near Toll Plaza, opposite City Mall">
+          </div>
+        </div>
+        <div class="field">
+          <label>PIN code</label>
+          <input type="text" name="pincode" inputmode="numeric" maxlength="6" placeholder="e.g. 122001">
+        </div>
+        <div class="field">
+          <label>Pin the pump's location on the map</label>
+          <div id="picker-map"></div>
+          <div class="hint" style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+            <span id="latlng-display">Tap the map to drop a pin, or use your current location.</span>
+            <button type="button" class="btn-secondary" id="use-location">📍 Use my location</button>
+          </div>
+          <input type="hidden" name="lat"><input type="hidden" name="lng">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What Happened (optional)</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label>Type of issue</label>
+            <select name="complaint_type" id="complaint_type"></select>
+          </div>
+          <div class="field">
+            <label>What did you notice?</label>
+            <select name="observation" id="observation"></select>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Your vehicle</label>
+            <select name="vehicle_type" id="vehicle_type"></select>
+          </div>
+          <div class="field">
+            <label>Mileage drop</label>
+            <select name="mileage_drop" id="mileage_drop"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Fuel purchased</label>
+          <select name="fuel_type" id="fuel_type"></select>
+        </div>
+        <div class="field">
+          <label style="font-weight:600; display:flex; gap:8px; align-items:center;">
+            <input type="checkbox" name="has_sample" style="width:auto;"> I have kept a sample of the fuel
+          </label>
+          <div class="hint">A sealed sample can support an official complaint to the oil company or Legal Metrology Department.</div>
+        </div>
+      </fieldset>
+
+      <div class="consent-box">
+        <input type="checkbox" id="consent">
+        <label for="consent" style="font-weight:400;">I declare that this report is true to the best of my knowledge and describes my own genuine
+        experience, shared in good faith as a consumer grievance. I understand it will be published as an
+        <strong>allegation, not a verified fact</strong>, that <strong>I alone am responsible for its content</strong>,
+        that knowingly false reports may have legal consequences for me, that this platform only collates reports for
+        investigation by authorities and does not replace an official complaint, and I agree to the
+        <a href="/disclaimer.html" target="_blank">Disclaimer &amp; Terms of Use</a>.</label>
+      </div>
+      <br>
+      <button type="submit" class="btn" id="submit-btn">Submit Report</button>
+    </form>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/submit.js"></script>
+</body>
+</html>

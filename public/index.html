@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#14162e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E20 Fuel Watch India — Citizen Fuel Quality Allegations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="disclaimer-bar">
+      ⚠️ This is <strong>only collated data of citizen reports about different petrol pumps, which needs to be
+      investigated</strong>. Every report is an unverified allegation — not a finding of fact — and does not prove
+      wrongdoing by any pump or company.
+    </div>
+
+    <h1 class="page-title">Fuel Quality Allegations</h1>
+    <p class="page-sub">Citizen-reported issues with E20 petrol — suspected adulteration, mileage drops, engine trouble and short fuelling — across India.</p>
+
+    <div class="stat-row" id="stats"></div>
+
+    <div class="filters">
+      <input type="text" id="f-q" placeholder="Search pump, city, area or description…">
+      <select id="f-state"></select>
+      <select id="f-district" disabled><option value="">All districts</option></select>
+      <select id="f-company"></select>
+      <select id="f-type"></select>
+      <button class="btn-secondary" id="f-clear">Clear</button>
+    </div>
+
+    <div class="complaint-list" id="list"><p class="empty">Loading…</p></div>
+    <div class="pagination" id="pager"></div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

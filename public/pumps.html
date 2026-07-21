@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#14162e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reported Pumps &amp; Map — E20 Fuel Watch India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <main>
+    <div class="disclaimer-bar">
+      ⚠️ This is <strong>only collated data of citizen reports about different petrol pumps, which needs to be
+      investigated</strong>. A high count means many people reported an issue — it is not a confirmed violation and
+      does not prove wrongdoing.
+    </div>
+
+    <h1 class="page-title">Reported Petrol Pumps</h1>
+    <p class="page-sub">Pumps ranked by number of citizen reports, and a map of geotagged reports.</p>
+
+    <div id="map"></div>
+    <br>
+
+    <div class="filters">
+      <select id="f-state"></select>
+      <select id="f-company"></select>
+      <button class="btn-secondary" id="f-clear">Clear</button>
+    </div>
+
+    <div class="table-wrap card" style="padding:0;">
+      <table class="data responsive">
+        <thead>
+          <tr>
+            <th>Pump</th><th>Company</th><th>Location</th>
+            <th>Reports</th><th>Adulteration allegations</th><th>Mileage reports</th><th>Latest report</th>
+          </tr>
+        </thead>
+        <tbody id="pump-rows"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/pumps.js"></script>
+</body>
+</html>
